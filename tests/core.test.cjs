@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {Queue,formatTime,shuffle}=require('../js/core.js');
+const ids=['a','b','c','d','e'];
+const q=new Queue(ids,()=>.4);
+assert.equal(q.current,'a');assert.deepEqual(q.upcoming(),['b','c','d','e']);
+assert.equal(q.next(), 'b');assert.equal(q.previous(),'a');
+q.select('e');assert.equal(q.next(false),null);assert.equal(q.next(true),'a');
+assert.equal(q.cycleRepeat(),'all');q.select('e');assert.equal(q.next(false),'a');
+assert.equal(q.cycleRepeat(),'one');assert.equal(q.next(false),'a');assert.equal(q.next(true),'b');
+assert.equal(q.cycleRepeat(),'off');q.setShuffle(true);assert.equal(q.order[0],'b');assert.equal(new Set(q.order).size,5);assert.deepEqual([...q.order].sort(),ids);
+q.add('f');assert.equal(q.order.at(-1),'f');q.remove('b');assert.notEqual(q.current,'b');assert.ok(!q.order.includes('b'));
+q.setShuffle(false);assert.deepEqual(q.order,['a','c','d','e','f']);
+assert.equal(formatTime(67),'1:07');assert.equal(formatTime(0),'0:00');assert.equal(formatTime(NaN),'—');
+assert.deepEqual([...shuffle(ids,()=>.3)].sort(),ids);console.log('Queue, repeat, shuffle, import/remove and duration checks passed.');

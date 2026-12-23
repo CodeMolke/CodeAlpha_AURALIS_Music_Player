@@ -1,0 +1,23 @@
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Node dependencies and test output
+node_modules/
+coverage/
+*.log
+
+# Python music generator
+__pycache__/
+*.py[cod]
+.venv/
+venv/

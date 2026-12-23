@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="Auralis — a cinematic offline-ready music player.">
+  <title>AURALIS — Music Player</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/tracks.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/hindi.js"></script>
+</head>
+<body>
+  <section class="intro" id="intro">
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <div class="intro-center">
+      <div class="intro-disc"><div class="intro-record"><i></i></div></div>
+      <h1>AURALIS<span>.</span></h1>
+      <div class="intro-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro-progress"><span></span></div>
+    </div>
+    <button type="button" class="skip" id="skip">Skip intro ↗</button>
+  </section>
+  <div class="shell" id="shell" inert>
+    <header class="topbar">
+      <a class="logo" href="./" aria-label="Auralis home"><span class="logo-mark"><i></i><i></i><i></i><i></i><i></i></span> AURALIS<span class="accent">.</span></a>
+      <div class="nav-tools">
+        <span class="offline"><i></i> Local playback</span>
+        <button class="icon-button" type="button" id="shortcuts" title="Keyboard shortcuts" aria-label="Show keyboard shortcuts">?</button>
+        <button type="button" class="add-button" id="import"><span>＋</span> Add music</button>
+        <input type="file" id="files" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" multiple hidden>
+      </div>
+    </header>
+    <main>
+      <div class="headline"><div><p class="eyebrow">AURALIS &nbsp; / &nbsp; HINDI EDITION</p><h1>Sound <span>Station</span></h1></div><div class="headline-meta"><span class="status-dot"></span><span id="track-count">5 tracks</span><span class="separator"></span><span>Local library</span></div></div>
+      <section class="hindi panel" aria-label="Hindi songs">
+        <div class="hits-heading"><h2>Bollywood Essentials</h2><span>Apple Music · Online previews</span></div>
+        <div id="hindi-songs">
+          <button data-song="kesariya-from-brahmastra/1635013814?i=1635014240">Kesariya<small>Brahmastra</small></button>
+          <button data-song="tum-hi-ho/1073359412?i=1073359419">Tum Hi Ho<small>Aashiqui 2</small></button>
+          <button data-song="apna-bana-le/1699783724?i=1699783997">Apna Bana Le<small>Bhediya</small></button>
+          <button data-song="ilahi/1070912669?i=1070912815">Ilahi<small>Yeh Jawaani Hai Deewani</small></button>
+          <button data-song="raataan-lambiyan/1580955738?i=1580955743">Raataan Lambiyan<small>Shershaah</small></button>
+        </div>
+        <dialog id="preview" aria-labelledby="song-name">
+          <form method="dialog"><strong id="song-name"></strong><button aria-label="Close preview">×</button></form>
+          <iframe title="Apple Music preview" allow="autoplay; encrypted-media"></iframe>
+          <a target="_blank" rel="noopener noreferrer">Open in Apple Music ↗</a>
+        </dialog>
+      </section>
+      <div class="room">
+        <section class="hero panel" aria-label="Now playing">
+          <div class="hero-backdrop" id="hero-backdrop" data-art="coral"></div>
+          <div class="panel-header"><p class="section-label"><span class="tiny-orbit"></span> NOW PLAYING</p><span class="pill" id="audio-status">READY</span></div>
+          <div class="hero-core">
+            <div class="cover-frame" id="hero-cover" data-art="coral">
+              <div class="cover-art"><div class="art-grid"></div><div class="art-orbit"></div><div class="art-core"></div><div class="art-ring"></div><span class="art-mark">A<span>.</span></span></div>
+            </div>
+            <div class="hero-info">
+              <p class="track-genre" id="hero-genre">Chill electronic</p>
+              <h2 id="hero-title">Afterglow</h2>
+              <p class="artist" id="hero-artist">Auralis Studio</p>
+              <div class="track-details" id="track-details"><span>88 BPM</span><span>Am</span><span>Original instrumental</span></div>
+              <div class="hero-buttons"><button type="button" class="primary-button" id="hero-play"><span id="hero-play-icon">▶</span> <span id="hero-play-text">Play track</span></button><button type="button" class="icon-button favorite-button" id="hero-favorite" aria-label="Add to favorites" aria-pressed="false" title="Favorite">♡</button></div>
+            </div>
+          </div>
+          <div class="visualizer"><div class="visualizer-label"><span>WAVEFORM</span><span id="wave-mode">Audio preview</span></div><canvas id="waveform" aria-label="Audio waveform"></canvas><div class="wave-labels"><span id="hero-elapsed">0:00</span><span id="hero-duration">1:05</span></div></div>
+        </section>
+        <section class="queue panel" aria-label="Playback queue">
+          <div class="panel-header"><div><h2>Up next</h2><p class="secondary" id="queue-subtitle">Playback queue</p></div><button class="toggle-button" id="autoplay" type="button" aria-pressed="true" title="Auto-advance">Autoplay <i></i></button></div>
+          <div id="queue-list" class="queue-list"></div>
+          <div class="queue-bottom"><span class="status-dot"></span><span id="queue-status">Auto-advance enabled</span></div>
+        </section>
+      </div>
+      <section class="library panel" aria-label="Music library">
+        <div class="library-head"><div><h2>Your library</h2><p class="secondary">Original tracks and your local music.</p></div><label class="search"><span>⌕</span><input type="search" id="search" placeholder="Search music" aria-label="Search music"></label></div>
+        <div class="filters" role="group" aria-label="Filter your music"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All tracks</button><button type="button" class="filter" data-filter="favorites" aria-pressed="false">Favorites</button><button type="button" class="filter" data-filter="uploads" aria-pressed="false">Imported</button><span class="filter-count" id="filter-count">5 tracks</span></div>
+        <div class="table-header" aria-hidden="true"><span>#</span><span>TRACK</span><span>GENRE</span><span>TIME</span><span></span></div>
+        <div id="library-list" class="library-list"></div>
+        <div class="library-footer"><p>Built with HTML, CSS &amp; JavaScript <span class="accent">✳</span> Shubham Molke</p><button id="clear-imported" class="text-button" type="button" hidden>Remove imported tracks</button></div>
+      </section>
+    </main>
+    <footer class="player" aria-label="Music playback controls">
+      <div class="player-inner">
+        <div class="mini-track"><div id="mini-cover" class="mini-cover" data-art="coral"><div class="cover-art"><div class="art-core"></div><div class="art-ring"></div></div></div><div class="mini-text"><strong id="mini-title">Afterglow</strong><span id="mini-artist">Auralis Studio</span></div><button class="mini-fav icon-button" id="mini-favorite" title="Favorite" aria-label="Add to favorites" aria-pressed="false" type="button">♡</button></div>
+        <div class="transport">
+          <div class="controls"><button type="button" class="control utility" id="shuffle" aria-pressed="false" title="Shuffle" aria-label="Shuffle">⤨</button><button type="button" class="control" id="previous" title="Previous track" aria-label="Previous track">Ⅰ◀</button><button type="button" class="control play-circle" id="play" title="Play" aria-label="Play">▶</button><button type="button" class="control" id="next" title="Next track" aria-label="Next track">▶Ⅰ</button><button type="button" class="control utility" id="repeat" aria-pressed="false" title="Repeat off" aria-label="Repeat off">↻</button></div>
+          <div class="progress"><span id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek playback position"><span id="duration">1:05</span></div>
+        </div>
+        <div class="sound-controls"><button class="control" id="mute" type="button" title="Mute" aria-label="Mute">◖))</button><input type="range" id="volume" min="0" max="100" value="65" aria-label="Volume"><span class="volume-value" id="volume-value">65%</span><button class="speed-button" id="speed" type="button" aria-label="Playback speed" title="Change playback speed">1×</button></div>
+      </div>
+    </footer>
+    <audio id="audio" preload="metadata"></audio>
+    <dialog id="help"><div class="dialog-head"><h2>Keyboard controls</h2><button class="icon-button" id="close-help" type="button" aria-label="Close">×</button></div><div class="shortcut-list"><div>Play / pause <kbd>Space</kbd></div><div>Seek 5 seconds <kbd>← / →</kbd></div><div>Volume <kbd>↑ / ↓</kbd></div><div>Next track <kbd>N</kbd></div><div>Previous track <kbd>P</kbd></div><div>Mute <kbd>M</kbd></div><div>Favorite current track <kbd>F</kbd></div></div></dialog>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+</body>
+</html>
+
